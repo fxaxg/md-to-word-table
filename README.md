@@ -1,78 +1,78 @@
-# Markdown表格转Word转换器
+# Markdown 转 Word 富文本
 
 [English](README_EN.md) | 简体中文
 
-一个简单易用的工具，可以将Markdown格式的表格快速转换为Word兼容的HTML表格，支持直接复制粘贴。
+一个纯前端 Markdown 编辑器：在浏览器中实时预览 Markdown，并将完整文档或其中的富文本内容复制为可直接粘贴到 Microsoft Word 的格式。
 
-- 在线使用网址: [https://md-to-word-table.pages.dev/](https://md-to-word-table.pages.dev/)
+> 文本不会上传到服务器。部署在 HTTPS 站点（例如 Vercel）后，可使用现代浏览器剪贴板能力获得最佳复制效果。
 
-## 🌟 功能特点
+## 功能
 
-- 一键将Markdown表格转换为Word兼容格式
-- 自动添加表格边框和样式，保证在Word中显示美观
-- 实时预览转换结果
-- 支持中文和英文双语界面
-- 响应式设计，适配各种屏幕尺寸
-- 支持浅色/深色模式自适应
+- 完整预览 CommonMark 与 GitHub Flavored Markdown（标题、列表、引用、链接、任务列表、代码块、表格等；图片暂不启用）
+- 使用 KaTeX 渲染行内公式 `$...$` 和块级公式 `$$...$$`
+- 一键复制整篇文档到 Word，重点保留文本层级、表格和公式
+- 表格与块级公式提供独立复制按钮
+- 每条公式（包括行内与块级）都提供复制图标；在 Word 中按 `Alt+=` 打开公式编辑器后粘贴，可继续编辑
+- 中英文界面与响应式双栏布局
 
-## 📝 使用说明
+## 复制行为与限制
 
-1. 将Markdown格式的表格粘贴到文本框中
-2. 点击"转换并复制到剪贴板"按钮
-3. 在Word文档中直接粘贴(Ctrl+V)即可得到格式化的表格
+- **复制全文**：点击“复制全文到 Word”，然后在 Word 中直接粘贴。
+- **局部复制**：表格、包含行内公式的段落和块级公式旁均有复制图标，可仅复制该部分。
+- **公式**：富文本复制会带上公式的视觉渲染；若要在 Word 中编辑，请使用公式旁的复制图标复制源码，再在 Word 的公式编辑器中粘贴。
+- **图片**：当前版本不预览或复制 Markdown 图片；它们会显示为“图片暂不支持”的文本提示。这样可避免网络图片和浏览器剪贴板导致的版式不稳定。
+- **安全性**：Markdown 转成 HTML 后会经过 DOMPurify 清洗；不支持执行 Markdown 中嵌入的脚本或危险 HTML。
 
-### Markdown表格示例:
+## Markdown 示例
 
 ```markdown
-| 表头1 | 表头2 | 表头3 |
-|-------|-------|-------|
-| 内容1 | 内容2 | 内容3 |
-| 数据A | 数据B | 数据C |
+# 实验结果
+
+行内公式：$E = mc^2$。
+
+$$
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+$$
+
+| 方法 | 准确率 |
+| :--- | ---: |
+| Baseline | 91.2% |
+| Proposed | **95.6%** |
+
+> 表格、引用、代码块和图片都可单独复制。
 ```
 
-## 🛠️ 技术栈
+## 本地运行
 
-- 纯前端实现，无需后端支持
-- HTML5 + CSS3 + JavaScript
-- [Bootstrap](https://getbootstrap.com/) - 用于UI组件和响应式设计
-- [Marked.js](https://marked.js.org/) - 用于Markdown解析
-
-## 💻 浏览器兼容性
-
-应用使用了现代Web API，推荐在以下浏览器中使用：
-
-- Google Chrome (最新版)
-- Mozilla Firefox (最新版)
-- Microsoft Edge (基于Chromium的版本)
-- Safari (14+)
-
-注意：在某些情况下，剪贴板功能可能需要HTTPS环境或特定浏览器权限
-
-## 🚀 本地部署
-
-只需将所有文件下载到本地，然后在浏览器中打开`index.html`文件即可。
+这是一个无构建步骤的静态网站。直接打开 `index.html` 即可预览；但浏览器通常只会在 `localhost` 或 HTTPS 环境开放完整剪贴板权限，因此推荐使用任意静态服务器：
 
 ```bash
-# 克隆仓库(如果有Git仓库)
-git clone https://github.com/fxaxg/md-to-word-table.git
-
-# 或者直接下载所有文件到本地文件夹
+npx serve .
 ```
 
-也可以将文件部署到任何静态网站托管服务上。
+然后打开命令输出的本地地址。
 
-## 🔧 开发说明
+## 部署到 Vercel
 
-如需进行开发，可按以下步骤：
+1. 将仓库推送到 GitHub、GitLab 或 Bitbucket。
+2. 在 Vercel 导入该仓库。
+3. Framework Preset 选择 `Other`，无需填写构建命令和输出目录。
+4. 部署完成后，Vercel 的 HTTPS 域名可直接支持 Clipboard API。
 
-1. 修改`index.html`定制界面
-2. 调整`style.css`自定义样式
-3. 在`script.js`中扩展功能
+当前版本不生成或下载 `.docx`。如果后续需要原生可编辑 Word 公式，应新增“下载 DOCX”导出层，将 LaTeX 转为 Office Math（OMML）。
 
-## 📄 许可证
+## 技术栈
 
-[MIT](LICENSE) 
+- 原生 HTML、CSS、JavaScript
+- [Marked](https://marked.js.org/)：Markdown/GFM 解析
+- [DOMPurify](https://github.com/cure53/DOMPurify)：HTML 清洗
+- [KaTeX](https://katex.org/)：数学公式渲染
+- 浏览器 Clipboard API：富文本复制
 
-## 贡献
+## 浏览器兼容性
 
-欢迎提交问题和改进建议！ 
+推荐最新版 Chrome、Edge、Firefox 或 Safari。富文本剪贴板 API 在 HTTPS 环境下兼容性最佳；旧浏览器会尝试使用兼容复制方式。
+
+## 许可证
+
+[MIT](LICENSE)

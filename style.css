@@ -1,144 +1,343 @@
+:root {
+    --page-bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --border: #dce3ed;
+    --text: #1f2937;
+    --muted: #667085;
+    --accent: #3159c8;
+    --accent-dark: #2347ac;
+    --shadow: 0 12px 30px rgba(39, 56, 88, 0.08);
+}
+
 body {
-    font-family: sans-serif;
-    line-height: 1.6;
-    padding: 20px;
-    max-width: 800px;
-    margin: 0 auto;
-    background-color: #f8f9fa;
+    min-width: 320px;
+    color: var(--text);
+    background: var(--page-bg);
+    font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-textarea {
-    width: 100%;
-    margin-bottom: 15px;
-    font-family: monospace;
-    border: 1px solid #ccc;
-    padding: 10px;
-    box-sizing: border-box; /* Include padding in width */
+.app-shell {
+    max-width: 1720px;
+    padding-left: clamp(1rem, 3vw, 3rem);
+    padding-right: clamp(1rem, 3vw, 3rem);
 }
 
-button {
-    padding: 10px 15px;
-    font-size: 1em;
-    cursor: pointer;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    margin-bottom: 15px;
+.app-header h1 { font-weight: 720; letter-spacing: -0.035em; }
+
+.app-tip {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.62rem 0.85rem;
+    color: #40506b;
+    background: #fbfcff;
+    border: 1px solid #dce5fa;
+    border-radius: 0.55rem;
+    font-size: 0.88rem;
 }
 
-button:hover {
-    background-color: #0056b3;
+.tip-label {
+    flex: 0 0 auto;
+    padding-right: 0.8rem;
+    color: var(--accent);
+    border-right: 1px solid #cfdbf6;
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
 }
 
-#statusMessage {
-    margin-top: 10px;
-    font-weight: bold;
-    min-height: 1.2em; /* Prevent layout shift */
+.workspace-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    box-shadow: var(--shadow);
 }
 
-#htmlPreview {
-    margin-top: 20px;
-    border: 1px dashed #ccc;
-    padding: 15px;
-    overflow-x: auto; /* Handle wide tables */
+.workspace-card-header {
+    min-height: 54px;
+    padding: 0.58rem 1rem;
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--border);
 }
 
-/* Basic table styling for preview */
-#htmlPreview table {
+.workspace-label {
+    color: #4d5e76;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+}
+
+.editor-input {
+    flex: 1 1 auto;
+    min-height: 620px;
+    padding: 1.3rem;
+    resize: vertical;
+    color: #202a3b;
+    background: #fff;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.91rem;
+    line-height: 1.7;
+    box-shadow: none !important;
+}
+
+.editor-footer {
+    background: var(--surface-muted);
+    border-top: 1px solid var(--border);
+}
+
+.preview-body {
+    min-height: 620px;
+    padding: clamp(1.1rem, 2vw, 2rem);
+    background: #fff;
+}
+
+.markdown-preview {
+    min-height: 540px;
+    overflow-wrap: anywhere;
+    color: #263244;
+    line-height: 1.75;
+}
+
+.markdown-preview > :first-child { margin-top: 0; }
+.markdown-preview > :last-child { margin-bottom: 0; }
+.markdown-preview h1, .markdown-preview h2, .markdown-preview h3,
+.markdown-preview h4, .markdown-preview h5, .markdown-preview h6 {
+    margin-top: 1.8em;
+    color: #182337;
+    font-weight: 700;
+    line-height: 1.28;
+}
+.markdown-preview h1 { font-size: 1.9rem; }
+.markdown-preview h2 { font-size: 1.45rem; }
+.markdown-preview h3 { font-size: 1.2rem; }
+.markdown-preview p, .markdown-preview ul, .markdown-preview ol { margin-bottom: 1rem; }
+.markdown-preview a { color: var(--accent); }
+.markdown-preview hr { margin: 1.75rem 0; border-color: var(--border); }
+
+.markdown-preview table {
+    display: table;
+    max-width: 100%;
+    margin: 1.25rem 0;
+    overflow: auto;
+    border: 1px solid #bdc9da;
     border-collapse: collapse;
-    width: auto; /* Let table size naturally */
-    border: 1px solid #dee2e6;
-    margin-bottom: 0;
+}
+.markdown-preview th, .markdown-preview td {
+    min-width: 92px;
+    padding: 0.58rem 0.72rem;
+    border: 1px solid #bdc9da;
+    vertical-align: top;
+}
+.markdown-preview th { background: #edf2fb; font-weight: 700; }
+
+.unsupported-image {
+    display: inline-block;
+    padding: 0.08rem 0.42rem;
+    color: #746447;
+    background: #fff7df;
+    border: 1px solid #ecd49b;
+    border-radius: 0.3rem;
+    font-size: 0.9em;
 }
 
-#htmlPreview th,
-#htmlPreview td {
-    border: 1px solid #dee2e6;
-    padding: 8px;
-    text-align: left;
+.markdown-preview pre {
+    position: relative;
+    padding: 1rem;
+    overflow-x: auto;
+    color: #e6edf3;
+    background: #1f2937;
+    border-radius: 0.5rem;
+}
+.markdown-preview code {
+    padding: 0.12em 0.32em;
+    color: #9c2d57;
+    background: #f0f3f8;
+    border-radius: 0.25rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.88em;
+}
+.markdown-preview pre code { padding: 0; color: inherit; background: transparent; }
+.markdown-preview blockquote {
+    position: relative;
+    margin: 1.2rem 0;
+    padding: 0.2rem 1rem;
+    color: #536077;
+    border-left: 4px solid #8297be;
+    background: #f8fafc;
+}
+.markdown-preview .katex-display { position: relative; overflow-x: auto; padding: 0.55rem 2rem 0.55rem 0.1rem; }
+.markdown-preview .katex { max-width: 100%; }
+.empty-preview { color: var(--muted); }
+
+.copy-control {
+    z-index: 3;
+    transition: opacity 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
 }
 
-#htmlPreview th {
-    background-color: rgba(0, 123, 255, 0.1);
-    font-weight: bold;
+.copy-control svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+.block-copy-button {
+    float: right;
+    width: 1.85rem;
+    height: 1.85rem;
+    margin: 0.24rem 0 0.2rem 0.35rem;
+    padding: 0;
+    color: #476083;
+    background: #f6f8fc;
+    border: 1px solid #d6dfed;
+    border-radius: 0.4rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    opacity: 0.72;
+}
+.markdown-preview:hover .block-copy-button { opacity: 0.72; }
+.block-copy-button:focus-visible { opacity: 1; }
+.block-copy-button:hover { color: var(--accent); background: #eff4ff; border-color: #aabff0; transform: translateY(-1px); }
+
+.formula-copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    margin: 0 0.18rem;
+    padding: 0;
+    color: #476083;
+    vertical-align: middle;
+    background: #f6f8fc;
+    border: 1px solid #d6dfed;
+    border-radius: 0.3rem;
+    line-height: 1;
+    opacity: 0.72;
+}
+.katex:hover + .formula-copy-button,
+.formula-copy-button:focus-visible,
+.formula-copy-button:hover { opacity: 1; color: var(--accent); background: #eff4ff; border-color: #aabff0; }
+.katex-display > .formula-copy-button { position: absolute; top: 0.25rem; right: 0.15rem; opacity: 0.88; }
+
+@media (min-width: 992px) {
+    html, body { height: 100%; }
+
+    body { overflow: hidden; }
+
+    .app-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        padding-top: 1.25rem !important;
+        padding-bottom: 0.7rem !important;
+    }
+
+    .app-header {
+        flex: 0 0 auto;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .app-header h1 { font-size: 1.55rem; }
+    .app-header .text-secondary { font-size: 0.92rem; }
+
+    .app-tip {
+        flex: 0 0 auto;
+        margin-bottom: 0.75rem !important;
+        padding: 0.48rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .editor-layout {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .editor-layout > section {
+        display: flex;
+        min-height: 0;
+    }
+
+    .workspace-card {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .workspace-card-header {
+        flex: 0 0 auto;
+        min-height: 48px;
+        padding: 0.42rem 0.85rem;
+    }
+
+    .workspace-card .card-body {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .editor-input {
+        min-height: 0;
+        height: 0;
+        resize: none;
+    }
+
+    .preview-body {
+        min-height: 0;
+        height: 0;
+        overflow-y: auto;
+    }
+
+    .markdown-preview { min-height: 0; }
+
+    #statusMessage {
+        position: fixed;
+        right: 1.5rem;
+        bottom: 1.25rem;
+        z-index: 10;
+        max-width: min(420px, calc(100vw - 3rem));
+        margin: 0 !important;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .app-shell > footer {
+        flex: 0 0 auto;
+        padding-top: 0.55rem !important;
+        padding-bottom: 0 !important;
+    }
 }
 
-/* 自定义样式，与Bootstrap集成 */
-.language-switcher button.active {
-    font-weight: bold;
+@media (max-width: 991.98px) {
+    .editor-input, .preview-body { min-height: 470px; }
+    .markdown-preview { min-height: 390px; }
 }
 
-/* 保留原有的表格预览样式，并与Bootstrap融合 */
-.preview-container {
-    overflow-x: auto; /* 处理宽表格 */
-    min-height: 100px;
+@media (max-width: 575.98px) {
+    .app-shell { padding-top: 1rem !important; }
+    .workspace-card-header { min-height: auto; }
+    .editor-input { min-height: 440px; }
+    .preview-body { min-height: 380px; padding: 1rem; }
+    .markdown-preview { min-height: 310px; }
+    .markdown-preview table { font-size: 0.88rem; }
+    .markdown-preview th, .markdown-preview td { min-width: 78px; padding: 0.45rem; }
 }
 
-/* 适配深色和浅色模式 */
 @media (prefers-color-scheme: dark) {
-    body {
-        background-color: #212529;
-        color: #f8f9fa;
-    }
-    
-    .card {
-        background-color: #343a40;
-        border-color: #495057;
-    }
-    
-    .card-header:not(.bg-primary) {
-        background-color: #343a40;
-        border-color: #495057;
-        color: #ffffff;
-    }
-    
-    .card-body {
-        background-color: #343a40;
-        color: #ffffff;
-    }
-    
-    .form-control {
-        background-color: #2b3035;
-        color: #ffffff;
-        border-color: #495057;
-    }
-    
-    .form-control::placeholder {
-        color: #adb5bd;
-    }
-    
-    #markdownInput {
-        background-color: #2b3035;
-        color: #ffffff;
-        border-color: #495057;
-    }
-    
-    .preview-container {
-        background-color: #2b3035;
-        color: #ffffff;
-        border: 1px solid #495057;
-    }
-    
-    #htmlPreview table {
-        border-color: #6c757d;
-    }
-    
-    #htmlPreview th,
-    #htmlPreview td {
-        border-color: #6c757d;
-        color: #ffffff;
-    }
-    
-    #htmlPreview th {
-        background-color: rgba(0, 123, 255, 0.2);
-    }
-}
-
-/* 响应式调整 */
-@media (max-width: 768px) {
-    .container {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
+    :root { --page-bg: #161b25; --surface: #202735; --surface-muted: #252e3d; --border: #3b475b; --text: #e6edf8; --muted: #a8b4c5; --shadow: none; }
+    body { color: var(--text); }
+    .app-header h1, .markdown-preview h1, .markdown-preview h2, .markdown-preview h3, .markdown-preview h4, .markdown-preview h5, .markdown-preview h6 { color: #f1f5fa; }
+    .app-tip { color: #c5d2e5; background: #202a3a; border-color: #3a4961 !important; }
+    .tip-label { color: #9db9ff; border-color: #43577a; }
+    .workspace-label { color: #bbc8dc; }
+    .editor-input, .preview-body { color: #e6edf8; background: #202735; }
+    .editor-footer { background: #252e3d; }
+    .markdown-preview { color: #dce5f1; }
+    .markdown-preview th { background: #293750; }
+    .markdown-preview th, .markdown-preview td, .markdown-preview table { border-color: #53627a; }
+    .markdown-preview blockquote { color: #bdc9da; background: #252e3d; }
+    .markdown-preview code { color: #ffb8cc; background: #2c3546; }
+    .unsupported-image { color: #f2d99d; background: #423a2a; border-color: #76623a; }
+    .block-copy-button { color: #c7d2e4; background: #2a3445; border-color: #55647a; }
+    .formula-copy-button:hover, .formula-copy-button:focus-visible { background: #2d4168; border-color: #4a6394; }
 }

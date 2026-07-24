@@ -1,78 +1,48 @@
-# Markdown Table to Word Converter
+# Markdown to Word Rich Text
 
-[简体中文](README.md) | English
+English | [简体中文](README.md)
 
-A simple and easy-to-use tool that quickly converts Markdown tables to Word-compatible HTML tables, supporting direct copy and paste.
+A browser-only Markdown editor that previews a complete Markdown document and copies either the full document or individual rich-content blocks for direct pasting into Microsoft Word.
 
-- start use it online: [https://md-to-word-table.pages.dev/](https://md-to-word-table.pages.dev/)
+## Features
 
-## 🌟 Features
+- CommonMark and GitHub Flavored Markdown preview, including tables, task lists, quotes, links, and code blocks (images are currently disabled)
+- KaTeX rendering for inline `$...$` and display `$$...$$` formulas
+- One-click rich-text copy of the whole document for Word, with a focus on text structure, tables, and formulas
+- Individual copy controls for tables and display formulas
+- A copy icon for every formula, including inline and display formulas; paste its LaTeX source after pressing `Alt+=` in Word to keep editing it
+- Responsive two-column editor/preview interface with Chinese and English UI
 
-- One-click conversion from Markdown tables to Word-compatible format
-- Automatic table borders and styling for a professional look in Word
-- Real-time preview of conversion results
-- Bilingual interface (Chinese and English)
-- Responsive design for all screen sizes
-- Light/Dark mode support
+## Notes
 
-## 📝 How to Use
+All conversion happens locally in the browser. Markdown images are currently neither rendered nor copied; they appear as a compact “image disabled” text notice to avoid unstable browser/Word behavior.
 
-1. Paste your Markdown table into the text box
-2. Click the "Convert & Copy to Clipboard" button
-3. Paste (Ctrl+V) directly into your Word document to get the formatted table
+Formula rich-text copy preserves the visual rendering but cannot guarantee an editable native Word equation on every Word version. Copy its LaTeX source for editable Word formulas.
 
-### Example Markdown Table:
+Markdown output is sanitized with DOMPurify; scripts and unsafe embedded HTML are not executed.
 
-```markdown
-| Header 1 | Header 2 | Header 3 |
-|----------|----------|----------|
-| Content 1| Content 2| Content 3|
-| Data A   | Data B   | Data C   |
-```
+## Run locally
 
-## 🛠️ Tech Stack
-
-- Pure frontend implementation, no backend required
-- HTML5 + CSS3 + JavaScript
-- [Bootstrap](https://getbootstrap.com/) - For UI components and responsive design
-- [Marked.js](https://marked.js.org/) - For Markdown parsing
-
-## 💻 Browser Compatibility
-
-The application uses modern Web APIs and is recommended for use in:
-
-- Google Chrome (Latest)
-- Mozilla Firefox (Latest)
-- Microsoft Edge (Chromium-based)
-- Safari (14+)
-
-Note: In some cases, clipboard functionality may require HTTPS or specific browser permissions
-
-## 🚀 Local Deployment
-
-Simply download all files and open `index.html` in your browser.
+This is a static site with no build step. Opening `index.html` is enough to preview it, but modern clipboard access works best on `localhost` or HTTPS:
 
 ```bash
-# Clone the repository (if using Git)
-git clone https://github.com/fxaxg/md-to-word-table.git
-
-# Or download all files to a local folder
+npx serve .
 ```
 
-You can also deploy the files to any static website hosting service.
+## Deploy to Vercel
 
-## 🔧 Development
+Import the repository in Vercel, select the `Other` framework preset, and leave build/output settings empty. Vercel provides HTTPS, which enables the modern Clipboard API.
 
-To customize the application:
+The current version deliberately does not generate `.docx` downloads. A future DOCX export should convert LaTeX to Office Math (OMML) for editable native Word equations.
 
-1. Modify `index.html` to customize the interface
-2. Adjust `style.css` for custom styling
-3. Extend functionality in `script.js`
+## Technology
 
-## 📄 License
+- HTML, CSS, JavaScript
+- [Marked](https://marked.js.org/)
+- [DOMPurify](https://github.com/cure53/DOMPurify)
+- [KaTeX](https://katex.org/)
+- Browser Clipboard API
+
+## License
 
 [MIT](LICENSE)
-
-## Contributing
-
-Issues and improvements are welcome! 
